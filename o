@@ -1,0 +1,383 @@
+# generate_dossier.py
+# Script pour générer un dossier PDF propre et pro pour Bob & James vs Pitaya
+
+from reportlab.lib.pagesizes import A4
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    PageBreak,
+    Image,
+)
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
+from reportlab.lib import colors
+from reportlab.lib.units import cm
+import os
+
+
+# =========================
+# CONFIG GLOBALE DU PDF
+# =========================
+
+OUTPUT_FILENAME = "Dossier_Bob_&_James_vs_Pitaya.pdf"
+
+LOGO_PATH = os.path.join("assets", "logo.png")  # optionnel
+
+
+# =========================
+# STYLES TYPO
+# =========================
+
+styles = getSampleStyleSheet()
+
+TITLE_STYLE = ParagraphStyle(
+    "TitleStyle",
+    parent=styles["Title"],
+    fontName="Helvetica-Bold",
+    fontSize=26,
+    alignment=TA_CENTER,
+    textColor=colors.HexColor("#111111"),
+    spaceAfter=18,
+)
+
+SUBTITLE_STYLE = ParagraphStyle(
+    "SubtitleStyle",
+    parent=styles["Normal"],
+    fontName="Helvetica",
+    fontSize=14,
+    alignment=TA_CENTER,
+    textColor=colors.HexColor("#555555"),
+    spaceAfter=24,
+)
+
+SECTION_TITLE_STYLE = ParagraphStyle(
+    "SectionTitle",
+    parent=styles["Heading1"],
+    fontName="Helvetica-Bold",
+    fontSize=18,
+    textColor=colors.HexColor("#111111"),
+    spaceBefore=18,
+    spaceAfter=8,
+)
+
+SUBSECTION_TITLE_STYLE = ParagraphStyle(
+    "SubSectionTitle",
+    parent=styles["Heading2"],
+    fontName="Helvetica-Bold",
+    fontSize=14,
+    textColor=colors.HexColor("#222222"),
+    spaceBefore=10,
+    spaceAfter=6,
+)
+
+BODY_STYLE = ParagraphStyle(
+    "Body",
+    parent=styles["Normal"],
+    fontName="Helvetica",
+    fontSize=11,
+    leading=15,
+    alignment=TA_JUSTIFY,
+    textColor=colors.HexColor("#333333"),
+    spaceAfter=8,
+)
+
+HIGHLIGHT_STYLE = ParagraphStyle(
+    "Highlight",
+    parent=styles["Normal"],
+    fontName="Helvetica-Bold",
+    fontSize=12,
+    leading=15,
+    textColor=colors.HexColor("#0077CC"),
+    spaceBefore=6,
+    spaceAfter=6,
+)
+
+SMALL_STYLE = ParagraphStyle(
+    "Small",
+    parent=styles["Normal"],
+    fontName="Helvetica-Oblique",
+    fontSize=9,
+    textColor=colors.HexColor("#777777"),
+    alignment=TA_CENTER,
+    spaceBefore=16,
+)
+
+
+# =========================
+# CONTENU DU DOSSIER
+# =========================
+# 👉 Tu peux TOUT personnaliser ici avec ton texte complet
+
+INTRO_TITRE = "DOSSIER DE CANDIDATURE – BOB & JAMES"
+INTRO_SOUS_TITRE = "Face à Pitaya – Pourquoi Bob & James est le meilleur choix pour Carrefour Lingostière"
+
+INTRO_PARAGRAPHE = """
+Bob & James est une enseigne niçoise de street-food gourmande qui a déjà fait ses preuves sur le terrain.
+En moins de deux ans, le premier restaurant a dépassé le million d’euros de chiffre d’affaires, avec une clientèle locale fidèle,
+une communauté engagée et une identité visuelle forte, parfaitement adaptée aux codes actuels de la restauration moderne.
+<br/><br/>
+Aujourd’hui, nous souhaitons franchir une nouvelle étape en devenant une véritable locomotive locale au sein de Carrefour Lingostière.
+Ce dossier présente, de façon claire et honnête, pourquoi Bob & James représente un choix plus stratégique que Pitaya pour le centre,
+sur le court, moyen et long terme.
+"""
+
+
+SECTIONS = [
+    {
+        "title": "1. Comparatif Pitaya vs Bob & James",
+        "blocks": [
+            {
+                "subtitle": "1.1 Notoriété & attractivité",
+                "text": """
+<b>Pitaya</b> bénéficie d’une notoriété nationale rassurante, mais relativement standardisée. 
+Son image est connue, son concept est maîtrisé, mais l’effet de surprise reste limité.
+<br/><br/>
+<b>Bob & James</b> est une success story locale : une marque niçoise jeune, moderne et très ancrée dans son territoire.
+Sa notoriété est concentrée sur Nice et sa périphérie, avec une image forte auprès des jeunes, des étudiants et des actifs.
+<br/><br/>
+Pour Carrefour Lingostière, il ne s’agit pas seulement d’installer une enseigne connue, mais d’accueillir un véritable signal fort : 
+la montée en puissance d’un acteur local capable de créer de l’adhésion, de la fierté et une image différenciante pour le centre.
+""",
+            },
+            {
+                "subtitle": "1.2 Flux & moments de consommation",
+                "text": """
+<b>Pitaya</b> réalise d’excellentes performances sur le service du midi, mais son attractivité baisse souvent entre 15h et 19h, 
+et le soir, la cuisine asiatique reste moins spontanée que la street-food pour une consommation “plaisir”.
+<br/><br/>
+<b>Bob & James</b> est conçu pour générer du flux en continu : 
+le midi pour les menus rapides, l’après-midi pour les milkshakes et snacks, 
+et le soir pour les burgers, tenders et bowls. 
+Cette capacité à couvrir plusieurs moments de consommation dans la journée est un atout majeur pour la galerie,
+avec un potentiel de 500 à 800 tickets/jour selon l’emplacement et l’animation.
+""",
+            },
+            {
+                "subtitle": "1.3 Impact visuel & merchandising",
+                "text": """
+En centre commercial, l’impact visuel est déterminant.
+<br/><br/>
+<b>Pitaya</b> possède un univers propre mais relativement discret (bois, noir, touches de violet). 
+C’est efficace, mais rarement spectaculaire.
+<br/><br/>
+<b>Bob & James</b> mise sur une identité ultra gourmande : visuels XXL, couleurs vives, néons, packagings bien pensés, 
+une vraie capacité à “stopper” le regard et transformer un simple passage en envie spontanée. 
+Plus l’enseigne capte le flux visuel, plus elle génère de tickets et plus elle contribue au dynamisme du centre.
+""",
+            },
+            {
+                "subtitle": "1.4 Influence & buzz local",
+                "text": """
+<b>Pitaya</b> communique principalement au niveau national, avec un contenu standardisé par la franchise.
+L’ancrage local est plus faible, et l’enseigne dépend souvent de la notoriété globale du réseau.
+<br/><br/>
+<b>Bob & James</b> s’est construit via un fort bouche-à-oreille local, des contenus Instagram et TikTok très visuels, 
+des collaborations et des relais organiques par les clients. 
+Cette capacité à créer du buzz local est un levier direct pour la fréquentation de Carrefour Lingostière, 
+sans budget marketing supplémentaire pour le centre.
+""",
+            },
+        ],
+    },
+    {
+        "title": "2. Pourquoi Carrefour Lingostière a plus à gagner avec Bob & James",
+        "blocks": [
+            {
+                "subtitle": "2.1 Une exclusivité locale valorisable",
+                "text": """
+Installer un Pitaya supplémentaire dans un centre commercial, c’est prolonger un réseau existant.
+Installer <b>Bob & James</b>, c’est offrir à Carrefour Lingostière la place de “premier centre commercial partenaire” 
+d’une success story locale en pleine expansion.
+<br/><br/>
+Cette exclusivité est facilement exploitable en communication : 
+campagnes d’affichage, réseaux sociaux, relations presse, highlights en galerie… 
+Carrefour Lingostière devient la maison-mère de l’essor de Bob & James en grande surface.
+""",
+            },
+            {
+                "subtitle": "2.2 Une enseigne qui parle à toutes les cibles",
+                "text": """
+Les burgers, tenders, bowls et milkshakes sont des produits universels :
+enfants, ados, étudiants, actifs, familles, tout le monde y trouve son compte.
+<br/><br/>
+<b>Bob & James</b> devient ainsi un point d’ancrage naturel pour :
+- les déjeuners rapides des salariés et des visiteurs,
+- les pauses sucrées de l’après-midi,
+- les repas du soir en famille ou entre amis,
+- les groupes de jeunes en quête de lieux modernes et instagrammables.
+<br/><br/>
+Cette capacité à fédérer plusieurs cibles au même endroit maximise le potentiel de fréquentation globale du centre.
+""",
+            },
+            {
+                "subtitle": "2.3 Une marque qui anime et fait vivre la galerie",
+                "text": """
+Contrairement à une franchise standardisée, Bob & James a une forte culture de l’animation :
+ouvertures événementielles, collaborations avec des influenceurs locaux, 
+menus éphémères, jeux, challenges réseaux sociaux, offres spéciales pour les salariés du centre, 
+opérations calendaires (Halloween, Noël, été…).
+<br/><br/>
+L’enseigne ne se contente pas de vendre : elle crée du contenu, de l’événement, de l’émotion. 
+C’est un partenaire naturel pour dynamiser Carrefour Lingostière dans la durée.
+""",
+            },
+        ],
+    },
+    {
+        "title": "3. Impact court, moyen et long terme",
+        "blocks": [
+            {
+                "subtitle": "3.1 Court terme (0–6 mois)",
+                "text": """
+- Ouverture fortement médiatisée sur les réseaux sociaux et localement<br/>
+- Curiosité immédiate grâce au positionnement “success story niçoise”<br/>
+- Trafic massif les premières semaines<br/>
+- Contenus organiques postés par les clients (stories, vidéos, avis)<br/>
+- Visibilité accrue pour la galerie dans son ensemble
+""",
+            },
+            {
+                "subtitle": "3.2 Moyen terme (6–18 mois)",
+                "text": """
+- Installation d’une clientèle fidèle (habitudes midi & soir)<br/>
+- Identité de “spot incontournable” pour les jeunes de Nice et environs<br/>
+- Augmentation des passages en galerie grâce au bouche-à-oreille<br/>
+- Développement possible d’opérations spéciales avec les autres enseignes
+""",
+            },
+            {
+                "subtitle": "3.3 Long terme (18+ mois)",
+                "text": """
+- Bob & James devient une locomotive locale forte, associée naturellement au centre<br/>
+- Possibilité de développer des pop-up, corners ou événements thématiques<br/>
+- Partenariats exclusifs, menus co-brandés, offres croisées<br/>
+- Renforcement de l’image de Carrefour Lingostière comme centre moderne, connecté et proche de sa communauté
+""",
+            },
+        ],
+    },
+    {
+        "title": "4. Conclusion stratégique",
+        "blocks": [
+            {
+                "subtitle": None,
+                "text": """
+<b>Pitaya</b> est un bon choix “par défaut” : rassurant, connu, standardisé.
+<br/><br/>
+<b>Bob & James</b> est un choix stratégique : 
+plus de flux, plus d’impact visuel, plus de lien local, plus de contenu, plus de potentiel d’évolution dans le temps.
+<br/><br/>
+Nous arrivons avec un concept testé, rentable et apprécié, 
+et nous cherchons désormais un emplacement à la hauteur de notre ambition.
+<br/><br/>
+Carrefour Lingostière a l’opportunité de devenir le premier centre à accueillir Bob & James en tant que locomotive locale,
+et de construire, ensemble, un partenariat durable qui fera rayonner le centre bien au-delà de ses murs.
+""",
+            }
+        ],
+    },
+]
+
+
+# =========================
+# FONCTIONS DE MISE EN PAGE
+# =========================
+
+def add_cover_page(story):
+    """Crée la page de garde du dossier."""
+    # Logo (optionnel)
+    if os.path.exists(LOGO_PATH):
+        img = Image(LOGO_PATH)
+        img.drawHeight = 3 * cm
+        img.drawWidth = 3 * cm
+        img.hAlign = "CENTER"
+        story.append(Spacer(1, 4 * cm))
+        story.append(img)
+    else:
+        story.append(Spacer(1, 6 * cm))
+
+    # Titre principal
+    story.append(Paragraph(INTRO_TITRE, TITLE_STYLE))
+
+    # Sous-titre
+    story.append(Paragraph(INTRO_SOUS_TITRE, SUBTITLE_STYLE))
+
+    # Petit texte intro ou baseline
+    story.append(Spacer(1, 1 * cm))
+    story.append(Paragraph(
+        "Candidature officielle pour l’implantation de Bob & James au sein de Carrefour Lingostière.",
+        SMALL_STYLE,
+    ))
+
+    # Bas de page
+    story.append(Spacer(1, 8 * cm))
+    story.append(Paragraph("Bob & James – Street Food Niçoise Moderne", SMALL_STYLE))
+    story.append(Paragraph("Dossier confidentiel – Usage interne Carrefour", SMALL_STYLE))
+
+    # Saut de page
+    story.append(PageBreak())
+
+
+def add_intro_section(story):
+    """Ajoute l'introduction générale."""
+    story.append(Paragraph("0. Introduction", SECTION_TITLE_STYLE))
+    story.append(Spacer(1, 0.2 * cm))
+    story.append(Paragraph(INTRO_PARAGRAPHE, BODY_STYLE))
+    story.append(PageBreak())
+
+
+def add_sections(story):
+    """Ajoute toutes les sections définies dans SECTIONS."""
+    for section in SECTIONS:
+        story.append(Paragraph(section["title"], SECTION_TITLE_STYLE))
+        story.append(Spacer(1, 0.2 * cm))
+
+        for block in section["blocks"]:
+            if block.get("subtitle"):
+                story.append(Paragraph(block["subtitle"], SUBSECTION_TITLE_STYLE))
+            story.append(Paragraph(block["text"], BODY_STYLE))
+            story.append(Spacer(1, 0.2 * cm))
+
+        story.append(Spacer(1, 0.5 * cm))
+        story.append(PageBreak())
+
+
+def footer(canvas, doc):
+    """Ajoute un pied de page avec numéro de page."""
+    canvas.saveState()
+    page_num = canvas.getPageNumber()
+    text = f"Bob & James – Dossier Carrefour Lingostière  |  Page {page_num}"
+    canvas.setFont("Helvetica", 8)
+    canvas.setFillColor(colors.HexColor("#777777"))
+    canvas.drawCentredString(A4[0] / 2.0, 1.0 * cm, text)
+    canvas.restoreState()
+
+
+def build_pdf(output_filename):
+    """Construit le PDF complet."""
+    doc = SimpleDocTemplate(
+        output_filename,
+        pagesize=A4,
+        rightMargin=2 * cm,
+        leftMargin=2 * cm,
+        topMargin=2 * cm,
+        bottomMargin=2 * cm,
+        title="Dossier Bob & James vs Pitaya",
+        author="Bob & James",
+    )
+
+    story = []
+
+    # Pages
+    add_cover_page(story)
+    add_intro_section(story)
+    add_sections(story)
+
+    # Build
+    doc.build(story, onLaterPages=footer, onFirstPage=footer)
+    print(f"✅ PDF généré : {output_filename}")
+
+
+if __name__ == "__main__":
+    build_pdf(OUTPUT_FILENAME)
